@@ -1,0 +1,37 @@
+#pragma once
+
+#include "ili9341_base.h"
+
+typedef struct
+{
+    ili9341_base_t base;
+}ili9341_config_t;
+
+//给LCD发命令来初始化
+//返回 SUCCESS 或 失败原因的编号
+int32_t Ili9341_Init(ili9341_config_t* config);
+
+//要绘制的矩形区域
+//x0 左上角横坐标 y0 左上角纵坐标
+//返回 SUCCESS 或 失败编号
+int32_t Ili9341_Set_Window(uint16_t x0, uint16_t y0, uint16_t width, uint16_t height);
+
+//向gram中写16位数据
+//data:写入的颜色数值
+void Ili9341_Write_Gram(uint16_t data);
+
+//设置LCD的显示方向
+void Ini9341_Set_Direction(uint8_t dir);
+
+//指定颜色来填充整个屏幕
+//测试屏幕显示效果
+void Ili9341_Clear(uint16_t color);
+
+//指定颜色来填充指定区域
+void Ili9341_fill(uint16_t x0, uint16_t y0, uint16_t width, uint16_t height, uint16_t color);
+
+//开启lcd显示
+void Ili9341_Display_On(void);
+
+//关闭lcd显示
+void Ili9341_Display_Off(void);
