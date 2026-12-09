@@ -14,7 +14,8 @@ int32_t Ili9341_Init(ili9341_config_t* config);
 //要绘制的矩形区域
 //x0 左上角横坐标 y0 左上角纵坐标
 //返回 SUCCESS 或 失败编号
-int32_t Ili9341_Set_Window(uint16_t x0, uint16_t y0, uint16_t width, uint16_t height);
+int32_t Ili9341_Set_Window(uint16_t x0, uint16_t y0, 
+                           uint16_t width, uint16_t height);
 
 //向gram中写16位数据
 //data:写入的颜色数值
@@ -28,10 +29,17 @@ void Ini9341_Set_Direction(uint8_t dir);
 void Ili9341_Clear(uint16_t color);
 
 //指定颜色来填充指定区域
-void Ili9341_fill(uint16_t x0, uint16_t y0, uint16_t width, uint16_t height, uint16_t color);
+void Ili9341_fill(uint16_t x0, uint16_t y0, 
+                  uint16_t width, uint16_t height, uint16_t color);
 
 //开启lcd显示
 void Ili9341_Display_On(void);
 
 //关闭lcd显示
 void Ili9341_Display_Off(void);
+
+//获取当前lcd的宽度高度
+uint16_t Ili9341_Get_Width(void);
+
+uint16_t Ili9341_Get_Height(void);
+
