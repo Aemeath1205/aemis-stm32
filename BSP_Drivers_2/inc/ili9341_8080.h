@@ -22,14 +22,14 @@ int32_t Ili9341_Set_Window(uint16_t x0, uint16_t y0,
 void Ili9341_Write_Gram(uint16_t data);
 
 //设置LCD的显示方向
-void Ini9341_Set_Direction(uint8_t dir);
+void Ili9341_Set_Direction(uint8_t dir);
 
 //指定颜色来填充整个屏幕
 //测试屏幕显示效果
 void Ili9341_Clear(uint16_t color);
 
 //指定颜色来填充指定区域
-void Ili9341_fill(uint16_t x0, uint16_t y0, 
+int32_t Ili9341_Fill(uint16_t x0, uint16_t y0, 
                   uint16_t width, uint16_t height, uint16_t color);
 
 //开启lcd显示

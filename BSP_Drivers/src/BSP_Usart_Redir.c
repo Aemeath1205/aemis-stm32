@@ -1,6 +1,6 @@
 #include "BSP_Usart_Redir.h"
 
-extern UART_HandleTypeDef *ghusart = NULL;
+UART_HandleTypeDef *ghusart = NULL;
 
 void BSP_Usart_Init(UART_HandleTypeDef *husart)
 {

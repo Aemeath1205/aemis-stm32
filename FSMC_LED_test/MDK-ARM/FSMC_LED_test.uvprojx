@@ -340,7 +340,7 @@
               <MiscControls></MiscControls>
               <Define>USE_HAL_DRIVER,STM32F103xE</Define>
               <Undefine></Undefine>
-              <IncludePath>../Core/Inc;../Drivers/STM32F1xx_HAL_Driver/Inc;../Drivers/STM32F1xx_HAL_Driver/Inc/Legacy;../Drivers/CMSIS/Device/ST/STM32F1xx/Include;../Drivers/CMSIS/Include;..\..\BSP_Drivers_2\src;..\..\BSP_Drivers_2\inc</IncludePath>
+              <IncludePath>../Core/Inc;../Drivers/STM32F1xx_HAL_Driver/Inc;../Drivers/STM32F1xx_HAL_Driver/Inc/Legacy;../Drivers/CMSIS/Device/ST/STM32F1xx/Include;../Drivers/CMSIS/Include;..\..\BSP_Drivers_2\src;..\..\BSP_Drivers_2\inc;..\Mine;..\..\BSP_Drivers\inc</IncludePath>
             </VariousControls>
           </Cads>
           <Aads>
@@ -523,6 +523,36 @@
               <FileName>ili9341_8080.c</FileName>
               <FileType>1</FileType>
               <FilePath>..\..\BSP_Drivers_2\src\ili9341_8080.c</FilePath>
+            </File>
+            <File>
+              <FileName>BSP_Usart_Redir.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\..\BSP_Drivers\src\BSP_Usart_Redir.c</FilePath>
+            </File>
+          </Files>
+        </Group>
+        <Group>
+          <GroupName>App</GroupName>
+          <Files>
+            <File>
+              <FileName>app.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\Mine\app.c</FilePath>
+            </File>
+          </Files>
+        </Group>
+        <Group>
+          <GroupName>Mine_BSP_Drivers</GroupName>
+          <Files>
+            <File>
+              <FileName>mine_ili9341_base.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\Mine\mine_ili9341_base.c</FilePath>
+            </File>
+            <File>
+              <FileName>mine_ili9341_8080.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\Mine\mine_ili9341_8080.c</FilePath>
             </File>
           </Files>
         </Group>
