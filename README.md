@@ -2,7 +2,7 @@
 
 基于 STM32F103ZET6（灵犀板）、STM32 HAL 库、Keil MDK 的外设实验工程集。
 
-共 **46 个目录**：44 个独立实验工程 + 2 个可复用驱动库。每个实验都是 CubeMX 生成 + 手写业务代码，一个外设一个工程，便于单独编译验证。
+共 **47 个目录**：45 个独立实验工程 + 2 个可复用驱动库。每个实验都是 CubeMX 生成 + 手写业务代码，一个外设一个工程，便于单独编译验证。
 
 ## 实验工程分类
 
@@ -94,6 +94,7 @@
 | `FSMC_LCD_Draw_test` | ILI9341 刷屏、开窗写 GRAM、屏幕文字显示 |
 | `FSMC_LCD_Image_test` | ILI9341 显示图片（字模/图像数组存 Flash） |
 | `FSMC_LCD_Lvgl_test` | LVGL 9.4.0 移植验证，键盘（`lv_keyboard`）交互示例 |
+| `FSMC_TouchPad_Driver_test` | XPT2046 电阻触摸屏：初始化、按下检测、读取原始坐标 |
 
 ## 驱动库
 
@@ -113,9 +114,11 @@
 
 | 模块 | 文件 | 说明 |
 |---|---|---|
-| 错误码 | `error_type.h` | 统一返回值定义 |
-| ILI9341 抽象层 | `ili9341_base.c/h` | 颜色、方向、坐标结构体定义 |
-| ILI9341 并口驱动 | `ili9341_8080.c/h` | FSMC 8080 并口：复位、初始化、开窗、写 GRAM、填色、开关显示、取宽高 |
+| 错误码 | `ili9341_8080/inc/error_type.h` | 统一返回值定义 |
+| ILI9341 抽象层 | `ili9341_8080/inc/ili9341_base.h`、`src/ili9341_base.c` | 颜色、方向、坐标结构体定义 |
+| ILI9341 并口驱动 | `ili9341_8080/inc/ili9341_8080.h`、`src/ili9341_8080.c` | FSMC 8080 并口：复位、初始化、开窗、写 GRAM、填色、开关显示、取宽高 |
+| XPT2046 触摸驱动 | `xpt2046/inc/xpt2046.h`、`src/xpt2046.c` | SPI 接口：按下检测、原始坐标读取 |
+| XPT2046 应用层 | `xpt2046/inc/app.h`、`src/app.c` | `App_Xpt2046_Tp_Init` 初始化封装 |
 | LVGL 图形库 | `lvgl-9.4.0/` | LVGL 9.4.0 源码（约 25 MB，含内置字体与 demos），配置见 `lvgl-9.4.0/lv_conf.h` |
 
 两代驱动并存，新工程优先用 `BSP_Drivers_2`。`BSP_Drivers` 里的 AT24C02 三套实现（轮询/中断/DMA）是刻意保留的对照写法。
@@ -124,7 +127,7 @@
 
 本仓库**不包含** `Drivers/`（HAL 库与 CMSIS）。原因：
 
-- 每个工程都自带一份完整 HAL + CMSIS，单个约 **68 MB**，44 个工程合计约 **2.9 GB**（68 MB × 44）
+- 每个工程都自带一份完整 HAL + CMSIS，单个约 **68 MB**，45 个工程合计约 **3.0 GB**（68 MB × 45 = 3060 MB）
 - Gitee 单仓库上限 500 MB，无法直接提交
 
 克隆后编译步骤：
@@ -157,8 +160,13 @@
 
 ```
 BSP_Drivers_2/
-├── inc/                    对外头文件
-└── src/                    实现
+├── ili9341_8080/
+│   ├── inc/                对外头文件
+│   └── src/                实现
+├── xpt2046/
+│   ├── inc/
+│   └── src/
+└── lvgl-9.4.0/             第三方图形库
 ```
 
 编译产物（`Objects/`、`Listings/`、`*.hex`、`*.axf`、`*.map`）与 IDE 本地配置（`.vscode/`、`*.uvguix.*`）均已被 `.gitignore` 排除。
