@@ -2,7 +2,7 @@
 
 基于 STM32F103ZET6（灵犀板）、STM32 HAL 库、Keil MDK 的外设实验工程集。
 
-共 **47 个目录**：45 个独立实验工程 + 2 个可复用驱动库。每个实验都是 CubeMX 生成 + 手写业务代码，一个外设一个工程，便于单独编译验证。
+共 **48 个目录**：46 个独立实验工程 + 2 个可复用驱动库。每个实验都是 CubeMX 生成 + 手写业务代码，一个外设一个工程，便于单独编译验证。
 
 ## 实验工程分类
 
@@ -95,6 +95,7 @@
 | `FSMC_LCD_Image_test` | ILI9341 显示图片（字模/图像数组存 Flash） |
 | `FSMC_LCD_Lvgl_test` | LVGL 9.4.0 移植验证，键盘（`lv_keyboard`）交互示例 |
 | `FSMC_TouchPad_Driver_test` | XPT2046 电阻触摸屏：初始化、按下检测、读取原始坐标 |
+| `FSMC_TouchPad_Txy_test` | 触摸校准后读取屏幕坐标，串口打印 `坐标为 x, y` |
 
 ## 驱动库
 
@@ -118,7 +119,8 @@
 | ILI9341 抽象层 | `ili9341_8080/inc/ili9341_base.h`、`src/ili9341_base.c` | 颜色、方向、坐标结构体定义 |
 | ILI9341 并口驱动 | `ili9341_8080/inc/ili9341_8080.h`、`src/ili9341_8080.c` | FSMC 8080 并口：复位、初始化、开窗、写 GRAM、填色、开关显示、取宽高 |
 | XPT2046 触摸驱动 | `xpt2046/inc/xpt2046.h`、`src/xpt2046.c` | SPI 接口：按下检测、原始坐标读取 |
-| XPT2046 应用层 | `xpt2046/inc/app.h`、`src/app.c` | `App_Xpt2046_Tp_Init` 初始化封装 |
+| 触摸坐标校准 | `xpt2046/inc/touch_rtp_calib.h`、`src/touch_rtp_calib.c` | 原始 ADC 值 → 屏幕像素坐标的线性映射 |
+| XPT2046 应用层 | `xpt2046/inc/app.h`、`src/app.c` | `App_Xpt2046_Tp_Init` / `_Set_Calib_Params` / `_Read` / `_Is_Pressed` |
 | LVGL 图形库 | `lvgl-9.4.0/` | LVGL 9.4.0 源码（约 25 MB，含内置字体与 demos），配置见 `lvgl-9.4.0/lv_conf.h` |
 
 两代驱动并存，新工程优先用 `BSP_Drivers_2`。`BSP_Drivers` 里的 AT24C02 三套实现（轮询/中断/DMA）是刻意保留的对照写法。
@@ -127,7 +129,7 @@
 
 本仓库**不包含** `Drivers/`（HAL 库与 CMSIS）。原因：
 
-- 每个工程都自带一份完整 HAL + CMSIS，单个约 **68 MB**，45 个工程合计约 **3.0 GB**（68 MB × 45 = 3060 MB）
+- 每个工程都自带一份完整 HAL + CMSIS，单个约 **68 MB**，46 个工程合计约 **3.1 GB**（68 MB × 46 = 3128 MB）
 - Gitee 单仓库上限 500 MB，无法直接提交
 
 克隆后编译步骤：
