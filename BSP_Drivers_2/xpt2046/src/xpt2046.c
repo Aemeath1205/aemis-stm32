@@ -116,8 +116,8 @@ bool Xpt2046_Read_Raw(xpt2046_handle_t* handle, uint16_t* x, uint16_t* y)
     uint16_t y_buf[READ_TIMES] = {0};
     for(uint8_t i = 0; i < READ_TIMES; i++)
     {
-        x_buf[i] = xpt_spi_read(handle, XPT2046_CMD_X_POS);
-        y_buf[i] = xpt_spi_read(handle, XPT2046_CMD_Y_POS);
+        y_buf[i] = xpt_spi_read(handle, XPT2046_CMD_X_POS);
+        x_buf[i] = xpt_spi_read(handle, XPT2046_CMD_Y_POS);
     }
 
     *x = xpt_filter(x_buf, READ_TIMES);

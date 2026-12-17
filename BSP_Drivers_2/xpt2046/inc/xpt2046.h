@@ -3,12 +3,12 @@
 #include "stm32f1xx_hal.h"
 #include <stdbool.h>
 #include "error_type.h"
+#include "touch_rtp_calib.h"
 
 #define XPT2046_CMD_X_POS 0x90
-#define XPT2046_CMD_Y_POS 0xC0
-#define READ_TIMES 5 //重复读取的次数
+#define XPT2046_CMD_Y_POS 0xD0
+#define READ_TIMES 5 //重复读取的次数                   
 
-typedef void* rtp_calibration_t;//temp
 
 //xpt2046 配置结构体
 typedef struct
